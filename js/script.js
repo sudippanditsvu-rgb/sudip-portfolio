@@ -70,14 +70,6 @@ skillData.forEach(function (item, index) {
     skillsContainer.appendChild(skillCard);
 });
 
-// Initialize AOS
-AOS.init({
-    duration: 800,
-    once: true,
-    offset: 100,
-    easing: "ease-out-cubic"
-});
-
 // Projects Data
 const projectData = [
     {
@@ -280,6 +272,43 @@ internshipData.forEach(function(internship, index) {
 
 });
 
+// Reveal marked elements as they enter the viewport without an external library.
+const animatedElements = document.querySelectorAll("[data-aos]");
+const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+);
+
+if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
+    document.documentElement.classList.add("motion-enabled");
+
+    const revealObserver = new IntersectionObserver(function (entries, observer) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: "0px 0px -40px 0px"
+    });
+
+    animatedElements.forEach(function (element) {
+        const delay = Number(element.dataset.aosDelay);
+        const duration = Number(element.dataset.aosDuration);
+
+        element.style.setProperty(
+            "--aos-delay",
+            `${Number.isFinite(delay) ? delay : 0}ms`
+        );
+        element.style.setProperty(
+            "--aos-duration",
+            `${Number.isFinite(duration) && duration > 0 ? duration : 800}ms`
+        );
+
+        revealObserver.observe(element);
+    });
+}
 
 
 
@@ -473,3 +502,208 @@ document.addEventListener("keydown", function (event) {
     }
 
 });
+
+
+
+
+
+/* =========================================
+   3D PROFILE IMAGE INTERACTION
+========================================= */
+
+const hero3DCard = document.getElementById("hero3DCard");
+
+if (hero3DCard) {
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    );
+
+    let animationFrame = null;
+    let activeTouchPointer = null;
+    let deviceTiltEnabled = false;
+    let orientationBaseline = null;
+    const maxTilt = reducedMotion.matches ? 4 : 12;
+    const motionToggle = document.getElementById("motionToggle");
+
+    function reset3DCard() {
+        if (animationFrame) {
+            cancelAnimationFrame(animationFrame);
+            animationFrame = null;
+        }
+
+        activeTouchPointer = null;
+
+        hero3DCard.style.transform =
+            "rotateX(0deg) rotateY(0deg)";
+
+        hero3DCard.style.setProperty(
+            "--mouse-x",
+            "50%"
+        );
+
+        hero3DCard.style.setProperty(
+            "--mouse-y",
+            "50%"
+        );
+
+    }
+
+    function setCardTilt(horizontalPosition, verticalPosition) {
+        if (animationFrame) {
+            cancelAnimationFrame(animationFrame);
+        }
+
+        animationFrame = requestAnimationFrame(function() {
+            hero3DCard.style.transform =
+                `rotateX(${-verticalPosition * maxTilt}deg) rotateY(${horizontalPosition * maxTilt}deg)`;
+            hero3DCard.style.setProperty(
+                "--mouse-x",
+                `${(horizontalPosition + 1) * 50}%`
+            );
+            hero3DCard.style.setProperty(
+                "--mouse-y",
+                `${(verticalPosition + 1) * 50}%`
+            );
+        });
+    }
+
+    function update3DCard(event) {
+        if (
+            event.pointerType === "touch" &&
+            event.pointerId !== activeTouchPointer
+        ) {
+            return;
+        }
+
+        const rect = hero3DCard.getBoundingClientRect();
+        const horizontalPosition = Math.max(
+            -1,
+            Math.min(1, (event.clientX - rect.left - rect.width / 2) / (rect.width / 2))
+        );
+        const verticalPosition = Math.max(
+            -1,
+            Math.min(1, (event.clientY - rect.top - rect.height / 2) / (rect.height / 2))
+        );
+
+        setCardTilt(horizontalPosition, verticalPosition);
+    }
+
+    hero3DCard.addEventListener("pointerdown", function(event) {
+        if (
+            event.pointerType !== "touch" ||
+            event.target.closest("#motionToggle")
+        ) {
+            return;
+        }
+
+        activeTouchPointer = event.pointerId;
+        hero3DCard.setPointerCapture(event.pointerId);
+        update3DCard(event);
+    });
+
+    hero3DCard.addEventListener("pointermove", function(event) {
+        if (event.pointerType !== "touch" || event.pointerId === activeTouchPointer) {
+            update3DCard(event);
+        }
+    });
+
+    hero3DCard.addEventListener("pointerup", function(event) {
+        if (event.pointerType !== "touch" || event.pointerId === activeTouchPointer) {
+            reset3DCard();
+        }
+    });
+
+    hero3DCard.addEventListener("pointercancel", reset3DCard);
+    hero3DCard.addEventListener("lostpointercapture", function(event) {
+        if (event.pointerId === activeTouchPointer) {
+            reset3DCard();
+        }
+    });
+
+    hero3DCard.addEventListener("pointerleave", function(event) {
+        if (event.pointerType !== "touch") {
+            reset3DCard();
+        }
+    });
+
+    function handleDeviceOrientation(event) {
+        if (
+            activeTouchPointer !== null ||
+            event.beta === null ||
+            event.gamma === null
+        ) {
+            return;
+        }
+
+        if (!orientationBaseline) {
+            orientationBaseline = {
+                beta: event.beta,
+                gamma: event.gamma
+            };
+            return;
+        }
+
+        const horizontalPosition = Math.max(
+            -1,
+            Math.min(1, (event.gamma - orientationBaseline.gamma) / 20)
+        );
+        const verticalPosition = Math.max(
+            -1,
+            Math.min(1, (event.beta - orientationBaseline.beta) / 20)
+        );
+
+        setCardTilt(horizontalPosition, verticalPosition);
+    }
+
+    if (
+        motionToggle &&
+        "DeviceOrientationEvent" in window &&
+        window.matchMedia("(pointer: coarse)").matches
+    ) {
+        motionToggle.hidden = false;
+
+        motionToggle.addEventListener("click", async function() {
+            if (deviceTiltEnabled) {
+                window.removeEventListener("deviceorientation", handleDeviceOrientation);
+                deviceTiltEnabled = false;
+                orientationBaseline = null;
+                motionToggle.textContent = "Enable phone tilt";
+                motionToggle.setAttribute("aria-pressed", "false");
+                reset3DCard();
+                return;
+            }
+
+            if (!window.isSecureContext) {
+                motionToggle.textContent = "Tilt needs HTTPS";
+                motionToggle.disabled = true;
+                return;
+            }
+
+            try {
+                if (
+                    typeof DeviceOrientationEvent.requestPermission === "function" &&
+                    await DeviceOrientationEvent.requestPermission() !== "granted"
+                ) {
+                    motionToggle.textContent = "Tilt permission denied";
+                    return;
+                }
+
+                orientationBaseline = null;
+                window.addEventListener(
+                    "deviceorientation",
+                    handleDeviceOrientation,
+                    { passive: true }
+                );
+                deviceTiltEnabled = true;
+                motionToggle.textContent = "Phone tilt on";
+                motionToggle.setAttribute("aria-pressed", "true");
+            } catch (error) {
+                console.error("Could not enable phone tilt:", error);
+                motionToggle.textContent = "Tilt unavailable";
+                motionToggle.setAttribute("aria-pressed", "false");
+            }
+        });
+    }
+
+}

@@ -31,8 +31,6 @@
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link rel="stylesheet" href="css/style.css">
-    <!-- AOS Animation CSS -->
-     <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
 </head>
 
 <body>
@@ -121,7 +119,7 @@
         
         <!-- Hero Section -->
         <section class="hero" id="home">
-            <div class="hero-content">
+            <div class="hero-content" data-aos="fade-up">
                 <p class="hero-intro">Hello, I'm</p>
 
                 <h1>Sudip Pandit</h1>
@@ -140,12 +138,46 @@
                 </div>
             </div>
 
-            <div class="hero-visual">
-                <div class="hero-card">
-                    <img src="image/myimage.jpg" alt="">
-        
+
+            <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
+
+                <div class="hero-card" id="hero3DCard">
+
+                    <div class="portrait-float">
+
+                        <img
+                            src="image/myimage.jpg"
+                            alt="Portrait of Sudip Pandit"
+                            width="400"
+                            height="500"
+                            class="hero-profile-image"
+                        >
+
+                    </div>
+
+                    <div class="portrait-glow"></div>
+
+                    <div class="portrait-shine"></div>
+
+                    <div class="portrait-label">
+                        <span class="status-dot"></span>
+                        Creative Developer
+                    </div>
+
+                    <button
+                        class="motion-toggle"
+                        id="motionToggle"
+                        type="button"
+                        aria-pressed="false"
+                        hidden
+                    >
+                        Enable phone tilt
+                    </button>
+
                 </div>
+
             </div>
+
         </section>
         <!-- About Section -->
         <section class="about section" id="about">
@@ -435,9 +467,6 @@
         </div>
     </footer>
 
-
-    <!-- AOS Animation JS -->
-    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
     <!-- Custom JavaScript -->
