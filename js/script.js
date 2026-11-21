@@ -658,10 +658,31 @@ if (hero3DCard) {
 
     if (
         motionToggle &&
-        "DeviceOrientationEvent" in window &&
-        window.matchMedia("(pointer: coarse)").matches
+        (
+            window.matchMedia("(any-pointer: coarse)").matches ||
+            navigator.maxTouchPoints > 0
+        )
     ) {
         motionToggle.hidden = false;
+
+        if (!("DeviceOrientationEvent" in window)) {
+            motionToggle.textContent = "Tilt unavailable";
+            motionToggle.disabled = true;
+        } else if (!window.isSecureContext) {
+            motionToggle.textContent = "Tilt needs HTTPS";
+            motionToggle.disabled = true;
+        } else if (
+            typeof DeviceOrientationEvent.requestPermission !== "function"
+        ) {
+            window.addEventListener(
+                "deviceorientation",
+                handleDeviceOrientation,
+                { passive: true }
+            );
+            deviceTiltEnabled = true;
+            motionToggle.textContent = "Phone tilt on";
+            motionToggle.setAttribute("aria-pressed", "true");
+        }
 
         motionToggle.addEventListener("click", async function() {
             if (deviceTiltEnabled) {
@@ -671,12 +692,6 @@ if (hero3DCard) {
                 motionToggle.textContent = "Enable phone tilt";
                 motionToggle.setAttribute("aria-pressed", "false");
                 reset3DCard();
-                return;
-            }
-
-            if (!window.isSecureContext) {
-                motionToggle.textContent = "Tilt needs HTTPS";
-                motionToggle.disabled = true;
                 return;
             }
 

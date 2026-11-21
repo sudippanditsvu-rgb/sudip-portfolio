@@ -1655,6 +1655,8 @@ html.motion-enabled [data-aos].is-visible {
     position: absolute;
     inset: 0;
     z-index: 1;
+    overflow: hidden;
+    border-radius: inherit;
 
     animation: portraitFloat 4s ease-in-out infinite;
 }
@@ -1766,6 +1768,11 @@ html.motion-enabled [data-aos].is-visible {
     background: rgba(var(--accent-rgb), 0.35);
 }
 
+.motion-toggle:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
 .status-dot {
     width: 8px;
     height: 8px;
@@ -1828,8 +1835,8 @@ html.motion-enabled [data-aos].is-visible {
     }
 
     .hero-card {
-        width: min(280px, 88vw);
-        height: clamp(300px, 100vw, 350px);
+        width: min(240px, 72vw);
+        height: clamp(280px, 88vw, 320px);
     }
 
     .section {
@@ -1841,7 +1848,7 @@ html.motion-enabled [data-aos].is-visible {
     }
 }
 
-@media (pointer: coarse) {
+@media (any-pointer: coarse) {
     .hero-card {
         touch-action: none;
     }
