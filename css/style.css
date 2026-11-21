@@ -126,6 +126,10 @@ html {
     scroll-behavior: smooth;
 }
 
+section[id] {
+    scroll-margin-top: 90px;
+}
+
 body {
     background-color: var(--bg-primary, #0b0b12);
     color: var(--text-primary, #ffffff);
@@ -186,11 +190,26 @@ html.motion-enabled [data-aos].is-visible {
 ========================================= */
 
 .header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
     width: 100%;
     padding: 20px 8%;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+        background-color var(--transition, 0.35s ease),
+        border-color var(--transition, 0.35s ease),
+        box-shadow var(--transition, 0.35s ease);
+}
+
+.header.scrolled {
     background: var(--bg-secondary, #08080d);
-    border-bottom: 1px solid var(--border-color, rgba(255,255,255,0.09));
-    transition: background var(--transition, 0.35s ease);
+    background: color-mix(in srgb, var(--bg-secondary, #08080d) 88%, transparent);
+    border-bottom-color: var(--border-color, rgba(255,255,255,0.09));
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
 
 .navbar {

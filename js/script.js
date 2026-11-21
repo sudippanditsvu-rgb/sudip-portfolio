@@ -1,5 +1,13 @@
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
+const header = document.querySelector(".header");
+
+function updateHeaderBackground() {
+    header.classList.toggle("scrolled", window.scrollY > 24);
+}
+
+updateHeaderBackground();
+window.addEventListener("scroll", updateHeaderBackground, { passive: true });
 
 // Open and close mobile menu
 menuToggle.addEventListener("click", function () {
