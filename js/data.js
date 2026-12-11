@@ -45,8 +45,8 @@ const projectData = [
             {
                 name: "Pinki Pandit Portfolio",
                 role: "Personal Portfolio Website",
-                demo: "",   // <-- Pinki Pandit Live URL yahan paste karein
-                github: ""  // <-- Pinki Pandit GitHub URL yahan paste karein
+                demo: "https://sudippanditsvu-rgb.github.io/pinki-pandit-portfolio/",   
+                github: "https://github.com/sudippanditsvu-rgb/pinki-pandit-portfolio"  
             }
         ]
     },
