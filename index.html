@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 
@@ -6,47 +5,43 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Sudip Pandit | Portfolio</title>
-
+    <title>Sudip Pandit | Computer Science & AI Portfolio</title>
 
     <!-- SEO Metadata -->
     <meta name="description"
-        content="Sudip Pandit's personal portfolio showcasing web development skills, AI/ML interests, Generative AI projects, education and internship experience.">
-
+        content="Sudip Pandit's personal portfolio showcasing Computer Science engineering, AI/ML, Agentic AI workflows, Generative AI projects, and web development.">
     <meta name="author" content="Sudip Pandit">
-
     <meta name="keywords"
-        content="Sudip Pandit, Portfolio, Web Developer, AI ML, Generative AI, JavaScript, Python">
+        content="Sudip Pandit, Portfolio, Computer Science, Web Developer, AI ML, Generative AI, Agentic AI, JavaScript, Python">
 
-    <!-- Open Graph - Social Media Preview -->
+    <!-- Open Graph -->
     <meta property="og:title" content="Sudip Pandit | Portfolio">
-
     <meta property="og:description"
-        content="Explore my portfolio, technical skills, projects and development journey.">
-
+        content="Explore my portfolio, technical skills, AI projects and development journey.">
     <meta property="og:type" content="website">
-
     <meta property="og:url"
         content="https://sudippanditsvu-rgb.github.io/sudip-portfolio/">
 
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="css/style.css?v=3d-mobile-2">
+
+    <!-- Modular CSS Files -->
+    <link rel="stylesheet" href="css/theme.css?v=4.0">
+    <link rel="stylesheet" href="css/main.css?v=4.0">
+    <link rel="stylesheet" href="css/effects.css?v=4.0">
 </head>
 
 <body>
+    <!-- Interactive Computer Science Neural/Matrix Canvas Background -->
+    <canvas id="cs-canvas" aria-hidden="true"></canvas>
 
-        
-    
+    <!-- Top Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
     <header class="header">
-
         <nav class="navbar">
-
             <a href="#home" class="logo">SP<span>.</span></a>
 
-            <!-- Right Side Navigation Group -->
             <div class="nav-right">
-
-                <!-- Navigation Links -->
                 <div class="nav-menu">
                     <ul class="nav-links" id="navLinks">
                         <li><a href="#home">Home</a></li>
@@ -60,9 +55,7 @@
                 </div>
 
                 <!-- Theme Switcher -->
-                
                 <div class="nav-actions">
-
                     <div class="theme-switcher">
                         <button
                             class="theme-toggle"
@@ -79,26 +72,21 @@
                                 <span class="theme-color dark-color"></span>
                                 Dark
                             </button>
-
                             <button type="button" class="theme-option" data-theme="light">
                                 <span class="theme-color light-color"></span>
                                 Light
                             </button>
-
                             <button type="button" class="theme-option" data-theme="ocean">
                                 <span class="theme-color ocean-color"></span>
                                 Ocean
                             </button>
-
                             <button type="button" class="theme-option" data-theme="emerald">
                                 <span class="theme-color emerald-color"></span>
                                 Emerald
                             </button>
                         </div>
                     </div>
-
                 </div>
-
             </div>
 
             <!-- Mobile Menu Button -->
@@ -107,29 +95,33 @@
                 aria-expanded="false">
                 ☰
             </button>
-
         </nav>
-
     </header>
 
-
-
     <main>
-    
-        
         <!-- Hero Section -->
         <section class="hero" id="home">
             <div class="hero-content" data-aos="fade-up">
+                <div class="cs-terminal-badge">
+                    <span class="terminal-dot"></span>
+                    <code>~/sudip-pandit $ ./run_portfolio.sh</code>
+                </div>
+
                 <p class="hero-intro">Hello, I'm</p>
 
                 <h1>Sudip Pandit</h1>
 
-                <h2>Computer Science Student & Aspiring Developer</h2>
+                <!-- Moving Typewriter Role Animation -->
+                <h2 class="typing-wrapper" aria-live="polite">
+                    <span class="typing-prefix">&gt;_ </span>
+                    <span id="typedRole" class="typed-text">Computer Science Student</span>
+                    <span class="cursor" aria-hidden="true">|</span>
+                </h2>
 
                 <p class="hero-description">
-                    I am pursuing B.Tech in Computer Science and Engineering.
-                    I am interested in software development, AI/ML and
-                    Generative AI.
+                    Pursuing B.Tech in Computer Science and Engineering.
+                    Focused on building scalable software systems, Agentic AI workflows,
+                    and interactive 3D web experiences.
                 </p>
 
                 <div class="hero-buttons">
@@ -138,13 +130,9 @@
                 </div>
             </div>
 
-
             <div class="hero-visual" data-aos="fade-left" data-aos-delay="150">
-
                 <div class="hero-card" id="hero3DCard">
-
                     <div class="portrait-float">
-
                         <img
                             src="image/myimage.jpg"
                             alt="Portrait of Sudip Pandit"
@@ -152,16 +140,14 @@
                             height="500"
                             class="hero-profile-image"
                         >
-
                     </div>
 
                     <div class="portrait-glow"></div>
-
                     <div class="portrait-shine"></div>
 
                     <div class="portrait-label">
                         <span class="status-dot"></span>
-                        Creative Developer
+                        CS Engineer &amp; AI Builder
                     </div>
 
                     <button
@@ -173,185 +159,138 @@
                     >
                         Enable phone tilt
                     </button>
-
                 </div>
-
             </div>
-
         </section>
+
         <!-- About Section -->
         <section class="about section" id="about">
-
-            <div class="section-heading" data-aos="fade-down" data-aos-easing="linear" data-aos-duration="1500">
+            <div class="section-heading" data-aos="fade-down">
                 <p class="section-subtitle">Get To Know Me</p>
                 <h2>About Me<span>.</span></h2>
             </div>
 
             <div class="about-content">
-
                 <div class="about-text">
                     <h3>I'm Sudip Pandit</h3>
-
                     <p>
                         I am a Computer Science and Engineering student
-                        passionate about technology and software development.
-                        I enjoy learning new technologies and building
-                        practical projects.
+                        passionate about technology, algorithms, and software development.
+                        I enjoy architecting practical, high-impact solutions from scratch.
                     </p>
-
                     <p>
-                        My areas of interest include Web Development,
-                        Artificial Intelligence, Machine Learning and
-                        Generative AI. I believe in continuous learning
-                        and improving my development skills through
-                        hands-on experience.
+                        My core areas of focus include Full-Stack Web Development,
+                        Artificial Intelligence, Machine Learning, and Sovereign/On-Premise
+                        Agentic AI systems. I believe in continuous learning through
+                        hands-on engineering.
                     </p>
-
                 </div>
 
                 <div class="about-info">
-
-                    <div class="info-item">
+                    <div class="info-item tilt-card">
                         <span>Diploma Education</span>
-                        <h4>Diploma in Computer Science & Technology</h4>
+                        <h4>Diploma in Computer Science &amp; Technology</h4>
                         <p>K. G. Engineering Institute</p>
                         <small>Completed</small>
                     </div>
 
-                    <div class="info-item">
+                    <div class="info-item tilt-card">
                         <span>Current Education</span>
-                        <h4>B.Tech in Computer Science & Engineering</h4>
+                        <h4>B.Tech in Computer Science &amp; Engineering</h4>
                         <p>Swami Vivekananda University</p>
                         <small>Currently Pursuing</small>
                     </div>
 
-                    <div class="info-item">
-                        <span>Interests</span>
-                        <h4>AI/ML, Generative AI & Web Development</h4>
+                    <div class="info-item tilt-card">
+                        <span>Core Focus</span>
+                        <h4>Agentic AI, GenAI &amp; Full-Stack Engineering</h4>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
-                <!-- Skills Section -->
+        <!-- Skills Section -->
         <section class="section skills" id="skills">
-
             <div class="section-heading" data-aos="fade-down">
                 <p class="section-subtitle">What I Work With</p>
                 <h2>My Skills<span>.</span></h2>
             </div>
 
-            <div class="skills-container" id="skillsContainer">
-                
-            </div>
-
+            <div class="skills-container" id="skillsContainer"></div>
         </section>
 
-                <!-- Education Section -->
+        <!-- Education Section -->
         <section class="section education" id="education">
-
             <div class="section-heading" data-aos="fade-down">
                 <p class="section-subtitle">My Academic Journey</p>
                 <h2>Education<span>.</span></h2>
             </div>
 
             <div class="education-timeline">
-
-                <!-- Diploma -->
                 <div class="education-item" data-aos="fade-up">
-
                     <div class="timeline-dot"></div>
-
-                    <div class="education-card">
+                    <div class="education-card tilt-card">
                         <span class="education-status">Completed</span>
-
-                        <h3>Diploma in Computer Science & Technology</h3>
-
+                        <h3>Diploma in Computer Science &amp; Technology</h3>
                         <h4>K. G. Engineering Institute</h4>
-
                         <p>
-                            Completed Diploma in Computer Science &
-                            Technology with a foundation in computing
-                            and programming.
+                            Completed Diploma in Computer Science &amp;
+                            Technology with a strong foundation in data structures,
+                            computing fundamentals, and programming.
                         </p>
                     </div>
-
                 </div>
 
-                <!-- B.Tech -->
                 <div class="education-item" data-aos="fade-up" data-aos-delay="150">
-
                     <div class="timeline-dot"></div>
-
-                    <div class="education-card">
+                    <div class="education-card tilt-card">
                         <span class="education-status current">Currently Pursuing</span>
-
-                        <h3>B.Tech in Computer Science & Engineering</h3>
-
+                        <h3>B.Tech in Computer Science &amp; Engineering</h3>
                         <h4>Swami Vivekananda University</h4>
-
                         <p>
                             Currently pursuing B.Tech and exploring
-                            software development, Artificial Intelligence,
-                            Machine Learning and Generative AI.
+                            software engineering, Artificial Intelligence,
+                            Machine Learning, and autonomous AI agent architectures.
                         </p>
                     </div>
-
                 </div>
-
             </div>
-
         </section>
 
         <!-- Projects Section -->
         <section class="section projects" id="projects">
-
             <div class="section-heading" data-aos="fade-down">
-                <p class="section-subtitle">What I've Built</p>
-                <h2>My Projects<span>.</span></h2>
+                <p class="section-subtitle">What I've Built &amp; Building</p>
+                <h2>Featured Projects<span>.</span></h2>
             </div>
 
-            <div class="projects-container" id="projectsContainer">
-                <!-- Project cards will be added using JavaScript -->
-            </div>
-
+            <div class="projects-container" id="projectsContainer"></div>
         </section>
 
         <!-- Internship Experience Section -->
         <section class="section experience" id="experience">
-
             <div class="section-heading" data-aos="fade-down">
                 <p class="section-subtitle">My Learning Journey</p>
                 <h2>Internship Experience<span>.</span></h2>
             </div>
 
-            <div class="experience-container" id="experienceContainer">
-                <!-- Internship cards generated using JavaScript -->
-            </div>
-
+            <div class="experience-container" id="experienceContainer"></div>
         </section>
+
         <!-- Contact Section -->
         <section class="section contact" id="contact">
-
             <div class="section-heading" data-aos="fade-down">
                 <p class="section-subtitle">Let's Connect</p>
                 <h2>Get In Touch<span>.</span></h2>
             </div>
 
             <div class="contact-container">
-
-                <!-- Contact Information -->
                 <div class="contact-info" data-aos="fade-right">
-
                     <h3>Let's work together.</h3>
-
                     <p>
-                        Have a project idea or an opportunity?
+                        Have a project idea, AI collaboration, or an opportunity?
                         Feel free to reach out. I'm always open
-                        to discussing new ideas and collaborations.
+                        to discussing new ideas and engineering challenges.
                     </p>
 
                     <div class="contact-detail">
@@ -367,9 +306,9 @@
                         <div>
                             <h4>GitHub</h4>
                             <a href="https://github.com/sudippanditsvu-rgb"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                                Visit my GitHub
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                github.com/sudippanditsvu-rgb
                             </a>
                         </div>
                     </div>
@@ -379,78 +318,49 @@
                         <div>
                             <h4>LinkedIn</h4>
                             <a href="https://www.linkedin.com/in/sudip-pandit-a351b1274/"
-                            target="_blank"
-                            rel="noopener noreferrer">
-                                Visit my Linkedin
+                               target="_blank"
+                               rel="noopener noreferrer">
+                                Sudip Pandit
                             </a>
                         </div>
                     </div>
-
                 </div>
 
-                <!-- Contact Form -->
-                <form class="contact-form" id="contactForm"
-                    data-aos="fade-left">
-
+                <form class="contact-form" id="contactForm" data-aos="fade-left">
                     <div class="form-group">
                         <label for="contactName">Your Name</label>
-                        <input type="text"
-                            id="contactName"
-                            name="name"
-                            placeholder="Enter your name"
-                            required>
+                        <input type="text" id="contactName" name="name" placeholder="Enter your name" required>
                     </div>
 
                     <div class="form-group">
                         <label for="contactEmail">Your Email</label>
-                        <input type="email"
-                            id="contactEmail"
-                            name="email"
-                            placeholder="Enter your email"
-                            required>
+                        <input type="email" id="contactEmail" name="email" placeholder="Enter your email" required>
                     </div>
 
                     <div class="form-group">
                         <label for="contactSubject">Subject</label>
-                        <input type="text"
-                            id="contactSubject"
-                            name="subject"
-                            placeholder="What is this about?"
-                            required>
+                        <input type="text" id="contactSubject" name="subject" placeholder="What is this about?" required>
                     </div>
 
                     <div class="form-group">
                         <label for="contactMessage">Your Message</label>
-                        <textarea id="contactMessage"
-                                name="message"
-                                rows="5"
-                                placeholder="Write your message..."
-                                required></textarea>
+                        <textarea id="contactMessage" name="message" rows="5" placeholder="Write your message..." required></textarea>
                     </div>
 
                     <button type="submit" class="contact-btn">
                         Send Message <span>↗</span>
                     </button>
 
-                    <p id="formMessage" class="form-message"
-                    aria-live="polite"></p>
-
+                    <p id="formMessage" class="form-message" aria-live="polite"></p>
                 </form>
-
             </div>
-
         </section>
-
-        
-
     </main>
-
 
     <footer class="footer">
         <div class="footer-container">
             <a href="#home" class="footer-logo">Sudip<span>.</span></a>
-
-            <p>Building ideas into digital experiences.</p>
+            <p>Architecting intelligent systems &amp; digital experiences.</p>
 
             <div class="footer-links">
                 <a href="#about">About</a>
@@ -467,12 +377,12 @@
         </div>
     </footer>
 
-
+    <!-- External Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
-    <!-- Custom JavaScript -->
-    <script src="js/script.js?v=3d-mobile-2"></script>
 
-
-
+    <!-- Modular JS Files (Load Order Matters) -->
+    <script src="js/data.js?v=4.0"></script>
+    <script src="js/effects.js?v=4.0"></script>
+    <script src="js/main.js?v=4.0"></script>
 </body>
 </html>

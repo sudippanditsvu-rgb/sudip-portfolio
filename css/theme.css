@@ -1,0 +1,111 @@
+/* =========================================
+   1. PORTFOLIO THEME VARIABLES
+========================================= */
+
+:root {
+    color-scheme: dark;
+
+    --bg-primary: #0b0b12;
+    --bg-secondary: #08080d;
+    --bg-card: #151520;
+    --bg-card-hover: #1c1c29;
+
+    --text-primary: #ffffff;
+    --text-secondary: #a1a1aa;
+
+    --border-color: rgba(255,255,255,0.09);
+
+    --accent: #a78bfa;
+    --accent-strong: #8b5cf6;
+    --accent-rgb: 139,92,246;
+
+    --surface-soft: rgba(255,255,255,0.04);
+    --surface-gradient: linear-gradient(
+        145deg,
+        rgba(255,255,255,0.055),
+        rgba(255,255,255,0.015)
+    );
+
+    --shadow-glow: 0 15px 40px rgba(var(--accent-rgb), 0.15);
+    --transition: 0.35s ease;
+}
+
+/* LIGHT MODE */
+html[data-theme="light"] {
+    color-scheme: light;
+
+    --bg-primary: #faf6ef;
+    --bg-secondary: #fffdf8;
+    --bg-card: #f2e6d5;
+    --bg-card-hover: #ead7bd;
+
+    --text-primary: #261b12;
+    --text-secondary: #594838;
+
+    --border-color: rgba(67,45,24,0.16);
+
+    --accent: #8b5e34;
+    --accent-strong: #70451f;
+    --accent-rgb: 139,94,52;
+
+    --surface-soft: rgba(67,45,24,0.06);
+    --surface-gradient: linear-gradient(
+        145deg,
+        rgba(255,253,248,0.96),
+        rgba(242,230,213,0.88)
+    );
+
+    --shadow-glow: 0 15px 40px rgba(var(--accent-rgb), 0.12);
+}
+
+/* OCEAN MODE */
+html[data-theme="ocean"] {
+    color-scheme: dark;
+
+    --bg-primary: #071521;
+    --bg-secondary: #091d2c;
+    --bg-card: #10283a;
+    --bg-card-hover: #17374d;
+
+    --text-primary: #ecfaff;
+    --text-secondary: #a5c4d5;
+
+    --border-color: rgba(56,189,248,0.15);
+
+    --accent: #38bdf8;
+    --accent-strong: #0284c7;
+    --accent-rgb: 56,189,248;
+
+    --surface-soft: rgba(56,189,248,0.05);
+    --surface-gradient: linear-gradient(
+        145deg,
+        rgba(56,189,248,0.09),
+        rgba(9,29,44,0.3)
+    );
+}
+
+/* EMERALD MODE */
+html[data-theme="emerald"] {
+    color-scheme: dark;
+
+    --bg-primary: #071710;
+    --bg-secondary: #0a1e15;
+    --bg-card: #112b1e;
+    --bg-card-hover: #193b2a;
+
+    --text-primary: #ecfdf5;
+    --text-secondary: #a7c9b5;
+
+    --border-color: rgba(52,211,153,0.15);
+
+    --accent: #34d399;
+    --accent-strong: #059669;
+    --accent-rgb: 52,211,153;
+
+    --surface-soft: rgba(52,211,153,0.05);
+    --surface-gradient: linear-gradient(
+        145deg,
+        rgba(52,211,153,0.09),
+        rgba(10,30,21,0.3)
+    );
+}
